@@ -121,6 +121,7 @@ const PropertyPortfolio = ({
                                 alt={property.name}
                                 fill
                                 sizes="64px"
+                                unoptimized
                                 className="object-cover"
                               />
                             </div>
@@ -198,6 +199,7 @@ const PropertyPortfolio = ({
                           alt={property.name}
                           fill
                           sizes="80px"
+                          unoptimized
                           className="object-cover"
                         />
                       </div>

@@ -18,6 +18,7 @@ export function Topbar({
   className = '',
 }: TopbarProps) {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [avatarLoadFailed, setAvatarLoadFailed] = useState(false);
   const { user } = useAuth();
 
   return (
@@ -66,17 +67,15 @@ export function Topbar({
 
           {showUserMenu && (
             <button className="p-1 hover:bg-white/10 rounded-lg transition-colors overflow-hidden border border-white/10">
-              {user?.avatar ? (
+              {user?.avatar && !avatarLoadFailed ? (
                 <div className="relative h-8 w-8">
                   <Image
                     src={user.avatar}
                     alt="User Profile"
                     fill
+                    unoptimized
                     className="object-cover rounded-md"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      target.style.display = 'none';
-                    }}
+                    onError={() => setAvatarLoadFailed(true)}
                   />
                 </div>
               ) : (
